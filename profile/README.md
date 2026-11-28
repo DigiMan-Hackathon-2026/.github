@@ -14,9 +14,9 @@ DigiMan Hackathon 2026 「서울에 있는 일본인을 기쁘게 해 주세요�
 
 ## 기술 스택
 
-봇 인터페이스는 LINE Messaging API, Node.js, TypeScript, Express를 기반으로 동작하며, 백엔드와 AI 파이프라인은 Python, FastAPI, VLM/OCR, LightGBM, Qdrant, Gemini를 중심으로 구성했습니다.
+LINE 앱은 LINE Messaging API, Node.js, TypeScript, Next.js를 기반으로 동작하며, 백엔드와 AI 파이프라인은 Python, FastAPI, VLM/OCR, LightGBM, CatBoost, Qdrant, Gemini를 중심으로 구성했습니다.
 
-![LINE](https://img.shields.io/badge/LINE_Messaging_API-06C755?logo=line&logoColor=white&style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square) ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white&style=flat-square) ![VLM / OCR](https://img.shields.io/badge/VLM_%2F_OCR-555555?&style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-EB5E28?&style=flat-square) ![Claude](https://img.shields.io/badge/Claude-D97757?logo=anthropic&logoColor=white&style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?logo=qdrant&logoColor=white&style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white&style=flat-square)
+![LINE](https://img.shields.io/badge/LINE_Messaging_API-06C755?logo=line&logoColor=white&style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square) ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square) ![VLM / OCR](https://img.shields.io/badge/VLM_%2F_OCR-555555?&style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-EB5E28?&style=flat-square) ![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00?&style=flat-square) ![Apple Vision / Tesseract](https://img.shields.io/badge/Apple_Vision_%2F_Tesseract-555555?&style=flat-square) ![Claude](https://img.shields.io/badge/Claude-D97757?logo=anthropic&logoColor=white&style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?logo=qdrant&logoColor=white&style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white&style=flat-square)
 
 ## 프로젝트 배경
 
@@ -28,7 +28,7 @@ DigiMan Hackathon 2026 「서울에 있는 일본인을 기쁘게 해 주세요�
 
 의료와 의약품 정보는 잘못된 안내가 곧바로 건강상의 위험으로 이어질 수 있기 때문에, 모델의 추측이나 과잉 해석을 배제하는 방향으로 시스템을 설계했습니다.
 
-クリとも는 특정 병원이나 의약품을 추천하거나 평가하지 않으며, 의료적 진단이나 위법 여부도 판정하지 않습니다. 건강보험심사평가원, 보건복지부, 식품의약품안전처 등 공식 기관의 공공 데이터에 등재된 사실을 전달합니다. 이때 공식 데이터로 확인된 사실과 확인할 수 없는 영역을 명확히 나눠 보여 줍니다. 예를 들어 외국인환자 유치기관 등록 여부는 공식 데이터로 확인해 주지만, 현장의 일본어 통역 상주 여부나 시술 품질, 최종 결제 금액은 확인되지 않은 항목으로 선을 긋습니다.
+クリとも는 특정 병원이나 의약품을 추천하거나 평가하지 않으며, 의료적 진단이나 위법 여부도 판정하지 않습니다. 건강보험심사평가원, 한국보건산업진흥원, 식품의약품안전처 등 공식 기관의 공공 데이터에 등재된 사실을 전달합니다. 이때 공식 데이터로 확인된 사실과 확인할 수 없는 영역을 명확히 나눠 보여 줍니다. 예를 들어 외국인환자 유치기관 등록 여부는 공식 데이터로 확인해 주지만, 현장의 일본어 통역 상주 여부나 시술 품질, 최종 결제 금액은 확인되지 않은 항목으로 선을 긋습니다.
 
 안내 카드에는 데이터의 출처 기관과 기준일을 함께 밝히는 것을 원칙으로 합니다. 같은 이름의 병원이나 함량만 다른 동일 제품군처럼 매칭 결과가 애매할 때는 임의로 하나를 단정 짓지 않고, 후보를 제시해 사용자가 직접 고르도록 합니다. 판독할 수 없는 사진이나 명단에 없는 항목은 '확인 불가'로 분명하게 안내합니다. 최종적인 복용과 시술 판단은 현장의 의사와 약사에게 맡긴다는 원칙을 모든 응답의 전제로 둡니다.
 
@@ -46,26 +46,28 @@ DigiMan Hackathon 2026 「서울에 있는 일본인을 기쁘게 해 주세요�
 
 | Layer | 역할 | 저장소 | 상태 |
 |---|---|---|---|
-| 1 | 대화 인터페이스 | [line-stack](https://github.com/DigiMan-Hackathon-2026/line-stack) (개발·검증 도구, 비공개) | 서비스 봇 준비 중 |
-| 2 | 인식 및 엔티티 매칭 | 업로드 전 | 개발·시험 중 |
-| 3 | 의약품 정보 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri) (비공개) | API 구현, 연동 전 |
-| 3 | 클리닉 정보 | 업로드 전 | 구현 준비 |
+| 1 | 대화 인터페이스 | [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) (비공개) | 구현, 모듈 연결 코드 반영 |
+| 2 | 인식 및 엔티티 매칭 | Hugging Face (비공개) | 모델 v1.2.0, 연결 코드 반영 |
+| 3 | 의약품 정보 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri) (비공개) | API 구현, 연결 코드 반영 |
+| 3 | 클리닉 정보 | [kurinikku](https://github.com/DigiMan-Hackathon-2026/kurinikku) (비공개) | API 구현, 연결 코드 반영 |
 
 ### Layer 1 · 대화 인터페이스
 
-사용자가 직접 만나는 LINE 봇입니다. Webhook으로 이미지와 텍스트 메시지를 받아 백엔드로 넘기고, 처리 결과를 직관적인 일본어 Flex Message 카드와 액션 버튼으로 보여 줍니다. 이 레이어의 개발 효율을 높이기 위해 만든 `line-stack` 저장소에는, Claude Code 에이전트가 실제 Android 기기의 LINE 화면에서 봇의 답장을 확인한 뒤에 작업을 완료하도록 하는 개발 플러그인과 테스트용 봇(`hello-bot`)이 담겨 있습니다.
+사용자가 직접 만나는 LINE 앱입니다. Webhook으로 이미지와 텍스트 메시지를 받아 백엔드 모듈에 넘기고, 처리 결과를 일본어 안내 메시지와 버튼으로 보여 줍니다. `line-agent` 저장소에 있으며, 기본으로 사진의 글자를 Apple Vision 또는 Tesseract로 읽습니다.
+
+봇 개발에는 [line-stack](https://github.com/DigiMan-Hackathon-2026/line-stack) 저장소의 도구를 함께 씁니다. Claude Code 에이전트가 실제 Android 기기의 LINE 화면에서 봇의 답장을 확인한 뒤에 작업을 완료하도록 하는 개발 플러그인과 테스트용 봇(`hello-bot`)이 담겨 있습니다.
 
 ### Layer 2 · 인식 및 엔티티 매칭
 
-이미지 속 일본어·영문 병원명이나 한국어 약품명을 국내 공식 명단의 표준 명칭과 연결하는 핵심 파이프라인입니다. 먼저 VLM과 OCR로 사진에서 텍스트를 추출한 뒤, LightGBM 기반 분류·랭킹 모델로 1차 후보군을 압축하고 매칭 확률을 계산합니다. 마지막으로 LLM이 점수와 문맥을 다시 검토해 단일 확정, 후보 제시, 미확인 여부를 판정합니다. 현재 모델을 조정하고 시험하는 중이며, 안정화 후 별도 저장소로 공개할 예정입니다.
+이미지 속 일본어·영문 병원명이나 한국어 약품명을 국내 공식 명단의 표준 명칭과 연결하는 핵심 파이프라인입니다. 사진에서 추출한 텍스트를 받아, 병원은 LightGBM, 약은 CatBoost 기반 모델로 후보를 압축하고 매칭 확률을 계산합니다. 이 확률에 따라 단일 확정, 후보 제시, 미확인 여부를 정합니다. 모델은 Hugging Face 비공개 저장소에서 버전을 고정해 사용합니다.
 
 ### Layer 3 · 도메인 데이터 처리
 
 확정된 병원과 약의 상세 정보를 만듭니다.
 
-의약품 영역을 담당하는 `kusuri` 저장소는 Python(FastAPI) API 서버와 LINE 봇 연동용 TypeScript 클라이언트(`clients/line-bot`)로 구성되어 있습니다. 식약처 의약품 허가정보를 바탕으로 약품명 목록을 표준 성분과 품목코드로 연결하고(`/v1/drug/prescription`), 약의 효능과 주의사항을 일본어로 번역해 제공합니다(`/v1/drug/info`). 후속 질문(`/v1/drug/ask`)에는 Qdrant 벡터 DB(`embeddinggemma`)와 Gemini를 결합한 RAG 파이프라인으로 허가문서 원문을 근거 삼아 답변합니다.
+의약품 영역을 담당하는 `kusuri` 저장소는 Python(FastAPI) API 서버와 LINE 봇 연동용 TypeScript 클라이언트(`clients/line-bot`)로 구성되어 있습니다. 식약처 의약품 허가정보를 바탕으로 약품명 목록을 표준 성분과 품목코드로 연결하고(`/v1/drug/prescription`), 약의 효능과 주의사항을 일본어로 번역해 제공합니다(`/v1/drug/info`). 약 포장 사진을 받아 Gemini로 이름을 읽는 경로(`/v1/drug/photo`)도 있습니다. 후속 질문(`/v1/drug/ask`)에는 Qdrant 벡터 DB(`embeddinggemma`)와 Gemini를 결합한 RAG 파이프라인으로 허가문서 원문을 근거 삼아 답변합니다.
 
-클리닉 영역은 건강보험심사평가원의 의료기관 기본정보와 보건복지부의 유치기관 등록 데이터를 결합해 응답 카드를 구성합니다. 현재 데이터 구조를 정하고 구현을 준비하고 있습니다.
+클리닉 영역을 담당하는 `kurinikku` 저장소는 광고 사진이나 읽어 낸 글자를 받아 매칭 모델로 클리닉을 찾고, 안심 정보 카드를 돌려줍니다. 건강보험심사평가원의 의료기관 정보와 한국보건산업진흥원의 외국인환자 유치기관 현황을 바탕으로 합니다.
 
 2026년 11월 22일 초기 기획 회의 때 아이디어를 검증하려고 만든 프로토타입은 [idea](https://github.com/DigiMan-Hackathon-2026/idea) 저장소에 보관되어 있습니다.
 
