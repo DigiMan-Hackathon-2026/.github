@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/kuritomo-banner.png" width="100%" alt="クリとも">
+<img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/kuritomo-hero.png" width="100%" alt="ソウルの路地の先、クリニックの前で手を振るクリともマスコット">
+
+# クリとも
 
 **写真1枚で韓国のクリニックと処方薬を確認できる、日本人旅行者向けLINEボット**
 
@@ -14,9 +16,9 @@ DigiMan Hackathon 2026「ソウルにいる日本人を喜ばせてください�
 
 ## 技術スタック
 
-LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsを基盤に動作し、バックエンドとAIパイプラインはPython、FastAPI、VLM/OCR、LightGBM、CatBoost、Qdrant、Geminiを中心に構成しています。
+LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、AWSソウルリージョン（ECS、SQS、RDS PostgreSQL）で運用しています。バックエンドとAIパイプラインはPython、FastAPI、VLM/OCR、LightGBM、CatBoost、Qdrant、Gemini、Claudeを中心に構成しています。
 
-![LINE](https://img.shields.io/badge/LINE_Messaging_API-06C755?logo=line&logoColor=white&style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square) ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square) ![VLM / OCR](https://img.shields.io/badge/VLM_%2F_OCR-555555?&style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-EB5E28?&style=flat-square) ![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00?&style=flat-square) ![Apple Vision / Tesseract](https://img.shields.io/badge/Apple_Vision_%2F_Tesseract-555555?&style=flat-square) ![Claude](https://img.shields.io/badge/Claude-D97757?logo=anthropic&logoColor=white&style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?logo=qdrant&logoColor=white&style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white&style=flat-square)
+![LINE](https://img.shields.io/badge/LINE_Messaging_API-06C755?logo=line&logoColor=white&style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white&style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square) ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square) ![AWS](https://img.shields.io/badge/AWS_ECS_%2F_SQS_%2F_RDS-232F3E?&style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=flat-square) ![VLM / OCR](https://img.shields.io/badge/VLM_%2F_OCR-555555?&style=flat-square) ![Apple Vision / Tesseract](https://img.shields.io/badge/Apple_Vision_%2F_Tesseract-555555?&style=flat-square) ![LightGBM](https://img.shields.io/badge/LightGBM-EB5E28?&style=flat-square) ![CatBoost](https://img.shields.io/badge/CatBoost-FFCC00?&style=flat-square) ![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?logo=huggingface&logoColor=black&style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square) ![Qdrant](https://img.shields.io/badge/Qdrant-DC244C?logo=qdrant&logoColor=white&style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white&style=flat-square) ![Claude](https://img.shields.io/badge/Claude-D97757?logo=anthropic&logoColor=white&style=flat-square)
 
 ## プロジェクトの背景
 
@@ -36,45 +38,65 @@ LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsを基盤に�
 
 <img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/flow-ja.png" width="100%" alt="利用の流れ">
 
-利用の流れは大きく、施術前のクリニック確認と施術後の医薬品確認に分かれます。クリニックの広告や予約確認画面をトークに送ると、医療機関名、所在地、診療科目、開設日、外国人患者誘致機関の登録有無をまとめた安心情報カードを受け取れます。施術後に薬局で受け取った薬の袋や箱を撮影して送ると、それぞれの薬の主成分、効能・効果、服用時の注意事項が日本語で届きます。案内の後に「妊娠中でも服用できますか？」のように気になることを質問すると、その医薬品の公式な許可文書を検索し、根拠に基づいて回答します。
+利用の流れは大きく、施術前のクリニック確認と施術後の医薬品確認に分かれます。クリニックの広告や予約確認画面をトークに送ると、医療機関名、所在地、診療科目、開設日、外国人患者誘致機関の登録有無をまとめた安心情報カードを受け取れます。確認できたクリニックに来院について問い合わせたいときは、AI電話の受信に同意した病院に限り、AI通訳電話で代わりに尋ねることができます。施術後に薬局で受け取った薬の袋や箱を撮影して送ると、それぞれの薬の主成分、効能・効果、服用時の注意事項が日本語で届きます。案内の後に「妊娠中でも服用できますか？」のように気になることを質問すると、その医薬品の公式な許可文書を検索し、根拠に基づいて回答します。
 
 この過程でシステムは、認識の正確さに応じて応答を4つの状態に分けます。公式データの1件と正確に一致すればすぐに結果カードを送り、似た名前や含有量の違いで複数の候補がある場合は選択肢を表示して確認を求めます。公式名簿に見つからない、または信頼度の基準に満たない場合は推測せず未確認カードを送り、光の反射や低解像度で文字が読めない場合は撮り直しをお願いします。
 
-## システムアーキテクチャとリポジトリ構成
+## 役割分担とリポジトリ
 
-サービス全体は、ユーザー接点、エンティティマッチング、ドメインデータ処理という3つのレイヤーに役割を分けて構築しています。
+サービス全体は、ユーザー接点、エンティティマッチング、ドメインデータ処理という3つのレイヤーに分かれ、レイヤーとモジュールごとに担当者がいます。3つのサービスモジュールは、[kuritomo](https://github.com/DigiMan-Hackathon-2026/kuritomo)リポジトリにコミット履歴ごと1つにまとめています。
 
-| Layer | 役割 | リポジトリ | 状況 |
+| 領域 | 担当 | リポジトリ | 状況 |
 |---|---|---|---|
-| 1 | 対話インターフェース | [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent)（非公開） | 実装済み、連携コード反映 |
-| 2 | 認識とエンティティマッチング | Hugging Face（非公開） | モデルv1.2.0、連携コード反映 |
-| 3 | 医薬品情報 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri)（非公開） | API実装済み、連携コード反映 |
-| 3 | クリニック情報 | [kurinikku](https://github.com/DigiMan-Hackathon-2026/kurinikku)（非公開） | API実装済み、連携コード反映 |
+| ユーザーフロー・UI/UX | 유예은 | — | 対話の流れと画面の設計 |
+| Layer 1・対話インターフェースと運用 | 이상무 | [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) | AWSソウルリージョンで分散運用中 |
+| Layer 2・認識とエンティティマッチング | 허민영 | Hugging Face（非公開） | マッチングモデルv1.2.1連携 |
+| Layer 3・クリニック情報 | 한시온 | [kurinikku](https://github.com/DigiMan-Hackathon-2026/kurinikku)（非公開） | API実装済み、マッチングモデル連携 |
+| Layer 3・医薬品情報 | 최도일 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri)（非公開） | API実装済み、LINE連携 |
+| 統合リポジトリ | 한시온 | [kuritomo](https://github.com/DigiMan-Hackathon-2026/kuritomo)（非公開） | 3モジュール統合 |
+| 開発ツール | 임종훈 | [line-stack](https://github.com/DigiMan-Hackathon-2026/line-stack)（非公開） | チームで試験運用中 |
 
-### Layer 1・対話インターフェース
+### ユーザーフロー・UI/UX（유예은）
 
-ユーザーが直接触れるLINEアプリです。Webhookで画像とテキストメッセージを受け取ってバックエンドの各モジュールに渡し、処理結果を日本語の案内メッセージとボタンで表示します。`line-agent`リポジトリにあり、標準では写真の文字をApple VisionまたはTesseractで読み取ります。
+旅行者がLINEトークの中で迷わないよう、写真を送り、結果カードを読み、候補を選び、追加で質問するまでのユーザーフローと画面（UI/UX）を設計します。
 
-ボット開発には[line-stack](https://github.com/DigiMan-Hackathon-2026/line-stack)リポジトリのツールも使います。Claude Codeエージェントが実際のAndroid端末のLINE画面でボットの返信を確認してから作業を完了するようにする開発プラグインと、テスト用ボット（`hello-bot`）が含まれています。
+### Layer 1・対話インターフェースと運用（이상무）
 
-### Layer 2・認識とエンティティマッチング
+ユーザーが直接触れるLINEアプリです。Webhookで画像とテキストメッセージを受け取って各モジュールに渡し、処理結果を日本語の案内メッセージとボタンで表示します。写真の文字はクリニック・医薬品モジュールのVLMで読み取り、失敗した場合はApple VisionまたはTesseractで直接読み取ります。
 
-画像内の日本語・英語の病院名や韓国語の医薬品名を、韓国の公式名簿の標準名称に結び付ける中核パイプラインです。写真から抽出したテキストを受け取り、病院はLightGBM、薬はCatBoostベースのモデルで候補を絞り込み、一致する確率を計算します。この確率に応じて、1件に確定、候補を提示、未確認のいずれかを決めます。モデルはHugging Faceの非公開リポジトリでバージョンを固定して使います。
+本番環境はAWSソウルリージョンで、Webhook（web）、写真処理（worker）、通話・管理画面（call）の3つのECSサービスに分かれ、それぞれ個別にスケールします。webがLINEイベントをSQS FIFOキューに入れると、2つのアベイラビリティゾーンに分かれたworkerが取り出して処理し、データベースにはMulti-AZのRDSを使います。確認できたクリニックにKATでAI通訳電話をかける機能と、電話番号簿・通話記録・LINE送信量を管理する管理ダッシュボードもこのリポジトリにあります。
 
-### Layer 3・ドメインデータ処理
+### Layer 2・認識とエンティティマッチング（허민영）
 
-確定した病院と薬の詳しい情報を作ります。
+画像内の日本語・英語の病院名や韓国語の医薬品名を、韓国の公式名簿の標準名称に結び付ける中核パイプラインです。写真から抽出したテキストを受け取り、病院はLightGBM、薬はCatBoostベースのモデルで候補を絞り込み、一致する確率を計算します。この確率に応じて、1件に確定、候補を提示、未確認のいずれかを決めます。Hugging Faceにあるモデルはすべて허민영さんが作成したもので、各モジュールは非公開リポジトリのバージョンを固定し、同じ結果が出るようにして使っています。
 
-医薬品を担当する`kusuri`リポジトリは、Python（FastAPI）のAPIサーバーと、LINEボット連携用のTypeScriptクライアント（`clients/line-bot`）で構成されています。食品医薬品安全処の医薬品許可情報をもとに、医薬品名の一覧を標準成分と品目コードに対応付け（`/v1/drug/prescription`）、薬の効能と注意事項を日本語に翻訳して提供します（`/v1/drug/info`）。薬のパッケージ写真を受け取り、Geminiで名前を読み取る経路（`/v1/drug/photo`）もあります。追加の質問（`/v1/drug/ask`）には、QdrantベクトルDB（`embeddinggemma`）とGeminiを組み合わせたRAGパイプラインで、許可文書の原文を根拠に回答します。
+### Layer 3・クリニック情報（한시온）
 
-クリニックを担当する`kurinikku`リポジトリは、広告写真や読み取った文字を受け取り、マッチングモデルでクリニックを特定して安心情報カードを返します。健康保険審査評価院の医療機関情報と、韓国保健産業振興院の外国人患者誘致機関の状況をもとにしています。
+`kurinikku`リポジトリは、広告写真や読み取った文字を受け取り、マッチングモデルでクリニックを特定して安心情報カードを返します。広告には日本語・英語の名前しかなく、公式名簿には韓国語の名前しかないため、その間をつなぎ、カードの名称と住所を日本語に翻訳します。マッチングモデルに障害が起きた場合は、公共データから作ったSQLiteの名簿で直接探します。健康保険審査評価院の医療機関情報と、韓国保健産業振興院の外国人患者誘致機関の状況をもとにしています。
+
+한시온さんは、3つのモジュール（line-agent、kurinikku、kusuri）をコミット履歴ごとまとめた統合リポジトリ`kuritomo`も担当しています。
+
+### Layer 3・医薬品情報（최도일）
+
+`kusuri`リポジトリは、Python（FastAPI）のAPIサーバーと、LINEボット連携用のTypeScriptクライアント（`clients/line-bot`）で構成されています。食品医薬品安全処の医薬品許可情報をもとに、医薬品名の一覧を標準成分と品目コードに対応付け（`/v1/drug/prescription`）、薬の効能と注意事項を日本語に翻訳して提供します（`/v1/drug/info`）。薬のパッケージ写真を受け取り、Geminiで名前を読み取る経路（`/v1/drug/photo`）もあります。追加の質問（`/v1/drug/ask`）には、QdrantベクトルDB（`embeddinggemma`）とGeminiを組み合わせたRAGパイプラインで、許可文書の原文を根拠に回答します。
+
+### 開発ツール（임종훈）
+
+`line-stack`リポジトリには、Claude Codeエージェントが実際のAndroid端末のLINE画面でボットの返信を確認してから作業を完了するようにする開発プラグインと、テスト用ボット（`hello-bot`）が含まれています。
 
 2026年11月22日の初回企画会議でアイデアを検証するために作ったプロトタイプは、[idea](https://github.com/DigiMan-Hackathon-2026/idea)リポジトリに保管しています。
 
 ## チーム
 
+<img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/kuritomo-mascot.png" width="140" align="right" alt="クリともマスコット">
+
 このプロジェクトは6人のメンバーで制作しています。
 
-| 최도일（チェ・ドイル） | 한시온（ハン・シオン） | 이상무（イ・サンム） | 임종훈（イム・ジョンフン） | 허민영（ホ・ミニョン） | 유예은（ユ・イェウン） |
-|:-:|:-:|:-:|:-:|:-:|:-:|
-| [@novvvv](https://github.com/novvvv) | [@zionhann](https://github.com/zionhann) | [@sangmu1126](https://github.com/sangmu1126) | [@ImJongHoon](https://github.com/ImJongHoon) |  |  |
+| 名前 | GitHub | 役割 |
+|---|---|---|
+| 최도일（チェ・ドイル） | [@novvvv](https://github.com/novvvv) | 医薬品モジュール（kusuri）、組織紹介ドキュメント |
+| 한시온（ハン・シオン） | [@zionhann](https://github.com/zionhann) | クリニックモジュール（kurinikku）、統合リポジトリ（kuritomo） |
+| 이상무（イ・サンム） | [@sangmu1126](https://github.com/sangmu1126) | LINEアプリ（line-agent）、AWS運用 |
+| 임종훈（イム・ジョンフン） | [@ImJongHoon](https://github.com/ImJongHoon) | 開発ツール（line-stack） |
+| 허민영（ホ・ミニョン） | | マッチングモデル（Hugging Face） |
+| 유예은（ユ・イェウン） | | ユーザーフロー、UI/UX |
