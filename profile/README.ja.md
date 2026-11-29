@@ -86,15 +86,27 @@ LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、A
 
 2026年11月22日の初回企画会議でアイデアを検証するために作ったプロトタイプは、[idea](https://github.com/DigiMan-Hackathon-2026/idea)リポジトリに保管しています。
 
+## ドキュメント
+
+企画・会議・調査ドキュメントの原文は[チームのNotion](https://app.notion.com/p/digiman-hackerthon-420ac708f27580199ef4f2b8eeb36591)で管理し、要約版のPDFは[docs](https://github.com/DigiMan-Hackathon-2026/docs)リポジトリにまとめています（いずれも韓国語）。一覧はdocsリポジトリのREADMEにあります。
+
+| 区分 | ドキュメント |
+|---|---|
+| プロダクト | [PRD](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.1_KuriTomo_PRD.pdf)・[TRD](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.2_KuriTomo_TRD.pdf)・[最終アイデアの導出過程](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.3_KuriTomo_Idea_Process.pdf)・[UX企画案](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.7_UX_Plan.pdf) |
+| モジュール・モデル | [kusuriモジュール企画案](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.4_Kusuri_Module_Plan.pdf)・[マッチングモデル開発案](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.5_Model_Plan.pdf)・[マッチングモデル最終報告書](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.6_Model_Final_Report.pdf)・[マッチングモデル入力仕様](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.9_Model_Input_Spec.pdf)・[薬袋マスキング（LIFF）](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.8_LIFF_Masking.pdf) |
+| ビジネス | [クリともビューティー事業企画案](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/사업기획안/쿠리토모_뷰티_사업기획안_최종.pdf) |
+| ユーザー調査 | [ソウル体験アンケート・インタビューまとめ（5名）](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/인터뷰/서울%20경험%20설문·인터뷰%20통합%20정리%20%28히어링%205명%29.pdf) |
+| 議事録 | 企画 [第1回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획1차_회의록_2026-11-20.pdf)・[第2回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획2차_회의록_2026-11-21.pdf)・[第3回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획3차_회의록_2026-11-22.pdf)・[第4回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획4차_회의록_2026-11-24.pdf)・[第5回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획5차_회의록_2026-11-25.pdf)・[第6回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획6차_회의록_2026-11-26.pdf)、開発 [第1回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/개발1차_회의록_2026-11-27.pdf)・[第2回](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/개발2차_회의록_2026-11-28.pdf) |
+
 ## チーム
 
 <img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/kuritomo-mascot.png" width="140" align="right" alt="クリともマスコット">
 
-このプロジェクトは6人のメンバーで制作しています。
+このプロジェクトは、チームリーダーの최도일を含む6人のメンバーで制作しています。
 
 | 名前 | GitHub | 役割 |
 |---|---|---|
-| 최도일（チェ・ドイル） | [@novvvv](https://github.com/novvvv) | 医薬品モジュール（kusuri）、組織紹介ドキュメント |
+| 최도일（チェ・ドイル）・リーダー | [@novvvv](https://github.com/novvvv) | チーム統括、医薬品モジュール（kusuri）、組織紹介ドキュメント |
 | 한시온（ハン・シオン） | [@zionhann](https://github.com/zionhann) | クリニックモジュール（kurinikku）、統合リポジトリ（kuritomo） |
 | 이상무（イ・サンム） | [@sangmu1126](https://github.com/sangmu1126) | LINEアプリ（line-agent）、AWS運用 |
 | 임종훈（イム・ジョンフン） | [@ImJongHoon](https://github.com/ImJongHoon) | 開発ツール（line-stack） |

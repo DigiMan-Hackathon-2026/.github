@@ -86,15 +86,27 @@ LINE 앱은 LINE Messaging API, Node.js, TypeScript, Next.js로 만들고 AWS �
 
 2026년 11월 22일 초기 기획 회의 때 아이디어를 검증하려고 만든 프로토타입은 [idea](https://github.com/DigiMan-Hackathon-2026/idea) 저장소에 보관되어 있습니다.
 
+## 문서
+
+기획·회의·조사 문서의 원문은 [팀 노션](https://app.notion.com/p/digiman-hackerthon-420ac708f27580199ef4f2b8eeb36591)에서 관리하고, 요약본 PDF는 [docs](https://github.com/DigiMan-Hackathon-2026/docs) 저장소에 모아 두었습니다. 전체 목록은 docs 저장소의 README에 있습니다.
+
+| 구분 | 문서 |
+|---|---|
+| 제품 | [PRD](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.1_KuriTomo_PRD.pdf) · [TRD](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.2_KuriTomo_TRD.pdf) · [최종 아이디어 도출 과정](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.3_KuriTomo_Idea_Process.pdf) · [UX 기획안](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.7_UX_Plan.pdf) |
+| 모듈·모델 | [쿠스리 모듈 기획안](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.4_Kusuri_Module_Plan.pdf) · [매칭 모델 1차 개발안](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.5_Model_Plan.pdf) · [매칭 모델 최종 보고서](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.6_Model_Final_Report.pdf) · [매칭 모델 입력 명세](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.9_Model_Input_Spec.pdf) · [약봉투 마스킹(LIFF)](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/기획안/Doc2.8_LIFF_Masking.pdf) |
+| 사업 | [クリとも 뷰티 사업기획안](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/사업기획안/쿠리토모_뷰티_사업기획안_최종.pdf) |
+| 사용자 조사 | [서울 경험 설문·인터뷰 통합 정리 (히어링 5명)](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/인터뷰/서울%20경험%20설문·인터뷰%20통합%20정리%20%28히어링%205명%29.pdf) |
+| 회의록 | 기획 [1차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획1차_회의록_2026-11-20.pdf) · [2차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획2차_회의록_2026-11-21.pdf) · [3차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획3차_회의록_2026-11-22.pdf) · [4차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획4차_회의록_2026-11-24.pdf) · [5차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획5차_회의록_2026-11-25.pdf) · [6차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/기획6차_회의록_2026-11-26.pdf), 개발 [1차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/개발1차_회의록_2026-11-27.pdf) · [2차](https://github.com/DigiMan-Hackathon-2026/docs/blob/main/회의문서/개발2차_회의록_2026-11-28.pdf) |
+
 ## 팀
 
 <img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/kuritomo-mascot.png" width="140" align="right" alt="クリとも 마스코트">
 
-이 프로젝트는 총 6명의 팀원이 함께 만들어가고 있습니다.
+이 프로젝트는 최도일 팀장을 포함해 총 6명의 팀원이 함께 만들어가고 있습니다.
 
 | 이름 | GitHub | 역할 |
 |---|---|---|
-| 최도일 | [@novvvv](https://github.com/novvvv) | 의약품 모듈(kusuri), 조직 소개 문서 |
+| 최도일 (팀장) | [@novvvv](https://github.com/novvvv) | 팀 총괄, 의약품 모듈(kusuri), 조직 소개 문서 |
 | 한시온 | [@zionhann](https://github.com/zionhann) | 클리닉 모듈(kurinikku), 통합 저장소(kuritomo) |
 | 이상무 | [@sangmu1126](https://github.com/sangmu1126) | LINE 앱(line-agent), AWS 운영 |
 | 임종훈 | [@ImJongHoon](https://github.com/ImJongHoon) | 개발 도구(line-stack) |
