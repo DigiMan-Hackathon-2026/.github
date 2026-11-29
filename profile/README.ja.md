@@ -14,6 +14,16 @@ DigiMan Hackathon 2026「ソウルにいる日本人を喜ばせてください�
 
 </div>
 
+## LINEで使ってみる
+
+<div align="center">
+
+<a href="https://lin.ee/ZTiO4l3"><img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/line-qr.png" width="180" alt="クリとも LINE友だち追加QRコード"></a>
+
+LINEアプリでQRコードを読み取るか、スマートフォンで[友だち追加リンク](https://lin.ee/ZTiO4l3)をタップして、クリともを友だちに追加してください。
+
+</div>
+
 ## 技術スタック
 
 LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、AWSソウルリージョン（ECS、SQS、RDS PostgreSQL）で運用しています。バックエンドとAIパイプラインはPython、FastAPI、VLM/OCR、LightGBM、CatBoost、Qdrant、Gemini、Claudeを中心に構成しています。

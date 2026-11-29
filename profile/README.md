@@ -14,6 +14,16 @@ DigiMan Hackathon 2026 「서울에 있는 일본인을 기쁘게 해 주세요�
 
 </div>
 
+## LINE에서 써 보기
+
+<div align="center">
+
+<a href="https://lin.ee/ZTiO4l3"><img src="https://raw.githubusercontent.com/DigiMan-Hackathon-2026/.github/main/profile/images/line-qr.png" width="180" alt="クリとも LINE 친구 추가 QR 코드"></a>
+
+LINE 앱으로 QR 코드를 스캔하거나, 모바일에서 [친구 추가 링크](https://lin.ee/ZTiO4l3)를 눌러 クリとも를 친구로 추가해 주세요.
+
+</div>
+
 ## 기술 스택
 
 LINE 앱은 LINE Messaging API, Node.js, TypeScript, Next.js로 만들고 AWS 서울 리전(ECS, SQS, RDS PostgreSQL)에서 운영합니다. 백엔드와 AI 파이프라인은 Python, FastAPI, VLM/OCR, LightGBM, CatBoost, Qdrant, Gemini, Claude를 중심으로 구성했습니다.
