@@ -60,7 +60,7 @@ LINE 앱은 LINE Messaging API, Node.js, TypeScript, Next.js로 만들고 AWS �
 |---|---|---|---|
 | 사용자 흐름 · UI/UX | 유예은 | — | 대화 흐름과 화면 설계 |
 | Layer 1 · 대화 인터페이스와 운영 | 이상무 | [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) | AWS 서울 리전 분산 운영 중 |
-| Layer 2 · 인식 및 엔티티 매칭 | 허민영 | Hugging Face (비공개) | 매칭 모델 v1.2.1 연동 |
+| Layer 2 · 인식 및 엔티티 매칭 | 허민영 | [chikumyeon-matching](https://huggingface.co/chikumyeon-team/chikumyeon-matching) | 매칭 모델 v1.2.1 연동 |
 | Layer 3 · 클리닉 정보 | 한시온 | [kurinikku](https://github.com/DigiMan-Hackathon-2026/kurinikku) (비공개) | API 구현, 매칭 모델 연동 |
 | Layer 3 · 의약품 정보 | 최도일 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri) (비공개) | API 구현, LINE 연동 |
 | 통합 저장소 | 한시온 | [kuritomo](https://github.com/DigiMan-Hackathon-2026/kuritomo) (비공개) | 세 모듈 통합 |
@@ -78,7 +78,7 @@ LINE 앱은 LINE Messaging API, Node.js, TypeScript, Next.js로 만들고 AWS �
 
 ### Layer 2 · 인식 및 엔티티 매칭 (허민영)
 
-이미지 속 일본어·영문 병원명이나 한국어 약품명을 국내 공식 명단의 표준 명칭과 연결하는 핵심 파이프라인입니다. 사진에서 추출한 텍스트를 받아, 병원은 LightGBM, 약은 CatBoost 기반 모델로 후보를 압축하고 매칭 확률을 계산합니다. 이 확률에 따라 단일 확정, 후보 제시, 미확인 여부를 정합니다. Hugging Face에 올라가 있는 모델은 모두 허민영 님이 만들었고, 각 모듈은 비공개 저장소의 버전을 고정해 같은 결과가 나오도록 사용합니다.
+이미지 속 일본어·영문 병원명이나 한국어 약품명을 국내 공식 명단의 표준 명칭과 연결하는 핵심 파이프라인입니다. 사진에서 추출한 텍스트를 받아, 병원은 LightGBM, 약은 CatBoost 기반 모델로 후보를 압축하고 매칭 확률을 계산합니다. 이 확률에 따라 단일 확정, 후보 제시, 미확인 여부를 정합니다. Hugging Face에 올라가 있는 모델은 모두 허민영 님이 만들었고, 각 모듈은 공개 저장소의 버전을 고정해 같은 결과가 나오도록 사용합니다.
 
 ### Layer 3 · 클리닉 정보 (한시온)
 
@@ -120,5 +120,5 @@ LINE 앱은 LINE Messaging API, Node.js, TypeScript, Next.js로 만들고 AWS �
 | 한시온 | [@zionhann](https://github.com/zionhann) | 클리닉 모듈(kurinikku), 통합 저장소(kuritomo) |
 | 이상무 | [@sangmu1126](https://github.com/sangmu1126) | LINE 앱(line-agent), AWS 운영 |
 | 임종훈 | [@ImJongHoon](https://github.com/ImJongHoon) | 개발 도구(line-stack) |
-| 허민영 | | 매칭 모델(Hugging Face) |
+| 허민영 | [@Moomooti](https://github.com/Moomooti) | 매칭 모델(Hugging Face) |
 | 유예은 | | 사용자 흐름, UI/UX |
