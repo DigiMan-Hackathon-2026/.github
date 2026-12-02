@@ -60,7 +60,7 @@ LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、A
 |---|---|---|---|
 | ユーザーフロー・UI/UX | 유예은 | — | 対話の流れと画面の設計 |
 | Layer 1・対話インターフェースと運用 | 이상무 | [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) | AWSソウルリージョンで分散運用中 |
-[chikumyeon-matching](https://huggingface.co/chikumyeon-team/chikumyeon-matching)v1.2.1連携 |
+| Layer 2・認識とエンティティマッチング | 허민영 | [chikumyeon-matching](https://huggingface.co/chikumyeon-team/chikumyeon-matching) | マッチングモデルv1.2.1連携 |
 | Layer 3・クリニック情報 | 한시온 | [kurinikku](https://github.com/DigiMan-Hackathon-2026/kurinikku)（非公開） | API実装済み、マッチングモデル連携 |
 | Layer 3・医薬品情報 | 최도일 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri)（非公開） | API実装済み、LINE連携 |
 | 統合リポジトリ | 한시온 | [kuritomo](https://github.com/DigiMan-Hackathon-2026/kuritomo)（非公開） | 3モジュール統合 |
