@@ -60,7 +60,7 @@ LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、A
 |---|---|---|---|
 | ユーザーフロー・UI/UX | 유예은 | — | 対話の流れと画面の設計 |
 | Layer 1・対話インターフェースと運用 | 이상무 | [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) | AWSソウルリージョンで分散運用中 |
-| Layer 2・認識とエンティティマッチング | 허민영 | Hugging Face（非公開） | マッチングモデルv1.2.1連携 |
+[chikumyeon-matching](https://huggingface.co/chikumyeon-team/chikumyeon-matching)v1.2.1連携 |
 | Layer 3・クリニック情報 | 한시온 | [kurinikku](https://github.com/DigiMan-Hackathon-2026/kurinikku)（非公開） | API実装済み、マッチングモデル連携 |
 | Layer 3・医薬品情報 | 최도일 | [kusuri](https://github.com/DigiMan-Hackathon-2026/kusuri)（非公開） | API実装済み、LINE連携 |
 | 統合リポジトリ | 한시온 | [kuritomo](https://github.com/DigiMan-Hackathon-2026/kuritomo)（非公開） | 3モジュール統合 |
@@ -78,7 +78,7 @@ LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、A
 
 ### Layer 2・認識とエンティティマッチング（허민영）
 
-画像内の日本語・英語の病院名や韓国語の医薬品名を、韓国の公式名簿の標準名称に結び付ける中核パイプラインです。写真から抽出したテキストを受け取り、病院はLightGBM、薬はCatBoostベースのモデルで候補を絞り込み、一致する確率を計算します。この確率に応じて、1件に確定、候補を提示、未確認のいずれかを決めます。Hugging Faceにあるモデルはすべて허민영さんが作成したもので、各モジュールは非公開リポジトリのバージョンを固定し、同じ結果が出るようにして使っています。
+画像内の日本語・英語の病院名や韓国語の医薬品名を、韓国の公式名簿の標準名称に結び付ける中核パイプラインです。写真から抽出したテキストを受け取り、病院はLightGBM、薬はCatBoostベースのモデルで候補を絞り込み、一致する確率を計算します。この確率に応じて、1件に確定、候補を提示、未確認のいずれかを決めます。Hugging Faceにあるモデルはすべて허민영さんが作成したもので、各モジュールは公開リポジトリのバージョンを固定し、同じ結果が出るようにして使っています。
 
 ### Layer 3・クリニック情報（한시온）
 
@@ -120,5 +120,5 @@ LINEアプリはLINE Messaging API、Node.js、TypeScript、Next.jsで作り、A
 | 한시온（ハン・シオン） | [@zionhann](https://github.com/zionhann) | クリニックモジュール（kurinikku）、統合リポジトリ（kuritomo） |
 | 이상무（イ・サンム） | [@sangmu1126](https://github.com/sangmu1126) | LINEアプリ（line-agent）、AWS運用 |
 | 임종훈（イム・ジョンフン） | [@ImJongHoon](https://github.com/ImJongHoon) | 開発ツール（line-stack） |
-| 허민영（ホ・ミニョン） | | マッチングモデル（Hugging Face） |
+| 허민영（ホ・ミニョン） | [@Moomooti](https://github.com/Moomooti)| マッチングモデル（Hugging Face） |
 | 유예은（ユ・イェウン） | | ユーザーフロー、UI/UX |
